@@ -78,16 +78,15 @@ class AnalysisResult:
     metrics: PortfolioMetrics
     assets: list[AssetMetric]
 
-
+# Replace None entries with the last observed value per column
 def forward_fill(
     matrix: list[list[float | None]],
 ) -> list[list[float]]:
-    # Replace None entries with the last observed value per column
+
     if not matrix:
         return []
 
-    # Missing day-0 values are seeded with 0.0 so accumulate has a concrete starting row.
-    seed = [0.0 if v is None else v for v in matrix[0]]
+    seed = list(matrix[0])
 
     def _fill_row(previous, current):
         return [prev if val is None else val for prev, val in zip(previous, current)]
@@ -111,7 +110,7 @@ def validate_weights(
         return ValidationResult(
             ok=False, error="Negative weights not allowed (long-only)."
         )
-    total = math.fsum(weights)  # fsum avoids float accumulation error
+    total = math.fsum(weights)  
     if not math.isclose(
         total, 1.0, abs_tol=1e-6
     ):  # 1e-6 rounding budget for CLI floats

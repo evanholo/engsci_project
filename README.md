@@ -28,8 +28,9 @@ Be sure to make it comprehensive, covering edge cases like invalid weights summi
 |---|---|
 | Risk-free rate | SOFR (~3.67% annualized); overridable with `--risk-free-rate` |
 | Annualization factor | 252 trading days (default); overridable with `--trading-days` |
+| Input data | All CSV input is assumed to be produced by `generate_csv.py` and no external data sources are supported.  |
+| Day-0 missing | Any asset with no return on the very first trading day is dropped by `generate_csv.py` before analysis |
 | Missing data | Forward-fill (LOCF): a missing cell inherits the last known value for that asset |
-| Day-0 missing | Any asset with no return on the very first trading day is dropped from the CSV entirely |
 | Weights | Long-only (non-negative); must sum to 1.0 within 1e-6 tolerance |
 | Variance | Sample covariance matrix, Bessel-corrected (divides by n-1) |
 | Dependencies | Core logic uses only the Python standard library; `pytest` and `hypothesis` are test-only |
