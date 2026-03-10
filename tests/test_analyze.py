@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import io
 import json
+import sys
 from dataclasses import asdict
+from unittest.mock import patch
 
 import pytest
 
 from analyze import compute_metrics, load_csv, parse_args, parse_returns, run_pipeline
+from test_data import TWO_ASSET_CSV, TWO_ASSET_DATES, TWO_ASSET_NAMES
 from risk_metrics import (
     Allocation,
     AnalysisResult,
@@ -33,6 +37,14 @@ def test_load_csv_empty_raises(tmp_path, content):
     f.write_text(content)
     with pytest.raises(ValueError, match="empty"):
         load_csv(str(f))
+
+
+def test_load_csv_from_stdin():
+    with patch.object(sys, "stdin", io.StringIO(TWO_ASSET_CSV)):
+        rows = load_csv(None)
+    assert len(rows) == 5
+    assert [r["date"] for r in rows] == TWO_ASSET_DATES
+    assert list(rows[0].keys())[1:] == TWO_ASSET_NAMES
 
 
 # parse_returns tests

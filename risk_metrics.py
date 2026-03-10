@@ -97,7 +97,7 @@ def forward_fill(
 def validate_weights(
     weights: list[float],
     n_assets: int,
-    asset_names: list[str] = [],
+    asset_names: list[str],
 ) -> ValidationResult:
     # Check that weights match asset count, >0, =1
     if len(weights) != n_assets:

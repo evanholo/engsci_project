@@ -164,4 +164,4 @@ python generate_csv.py --output my_data.csv   # custom output path
 python generate_csv.py --seed 99              # different reproducible dataset
 ```
 
-The default `returns.csv` (seed 42) contains 523 trading days (2024-01-02 through 2025-12-31) across 9 asset columns. 10 assets are generated, but `asset9_return` is dropped because it has a missing value on the first trading day. Approximately 2% of return cells are intentionally left blank to exercise the forward-fill logic.
+The default `returns.csv` (seed 42) contains 522 trading days (2024-01-02 through 2025-12-31) across 9 asset columns. 10 assets are generated, but `asset9_return` is dropped because it has a missing value on the first trading day. Approximately 2% of return cells are intentionally left blank to exercise the forward-fill logic.

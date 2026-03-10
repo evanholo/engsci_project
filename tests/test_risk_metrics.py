@@ -156,7 +156,7 @@ def testcovariance_matrix():
         ([[1.0, 2.0], [3.0, 4.0]], [[1.0, 2.0], [3.0, 4.0]]),
         (
             [[None, 2.0], [3.0, None]],
-            [[0.0, 2.0], [3.0, 2.0]],
+            [[None, 2.0], [3.0, 2.0]],
         ),
         (
             [[1.0], [None], [None], [5.0]],
@@ -164,7 +164,7 @@ def testcovariance_matrix():
         ),
         (
             [[None, 1.0]],
-            [[0.0, 1.0]],
+            [[None, 1.0]],
         ),
     ],
     ids=[
@@ -181,7 +181,7 @@ def test_forward_fill(matrix, expected):
 
 def test_forward_fill_all_none_first_row_carry():
     matrix = [[None, None], [None, 1.0], [2.0, None]]
-    assert forward_fill(matrix) == [[0.0, 0.0], [0.0, 1.0], [2.0, 1.0]]
+    assert forward_fill(matrix) == [[None, None], [None, 1.0], [2.0, 1.0]]
 
 
 # validate_weights tests

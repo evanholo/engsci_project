@@ -49,9 +49,9 @@ def parse_args(raw_args: list[str]) -> argparse.Namespace:
         "--input",
         "-i",
         default=None,
-        required=True,
+        required=False,
         metavar="FILE",
-        help="Path to input CSV.",
+        help="Path to input CSV. Reads from stdin if omitted.",
     )
     parser.add_argument(
         "--weights",
@@ -93,10 +93,14 @@ def parse_cell(cell: str) -> float | None:
     return float(stripped) if stripped else None
 
 
-def load_csv(input_path: str) -> list[dict[str, str]]:
-    with open(input_path, newline="") as file_handle:
-        reader = csv.DictReader(file_handle)
+def load_csv(input_path: str | None) -> list[dict[str, str]]:
+    fh = open(input_path, newline="") if input_path is not None else sys.stdin
+    try:
+        reader = csv.DictReader(fh)
         rows = list(reader)
+    finally:
+        if input_path is not None:
+            fh.close()
 
     if not rows:
         raise ValueError("CSV is empty.")
@@ -175,7 +179,7 @@ def compute_metrics(
 
 
 def run_pipeline(
-    input_path: str,
+    input_path: str | None,
     weights: list[float],
     risk_free_rate_annual: float,
     trading_days: int,
